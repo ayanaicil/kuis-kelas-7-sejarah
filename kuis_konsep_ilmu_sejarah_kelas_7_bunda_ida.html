@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Konsep Ilmu Sejarah Kelas 7 - Bunda Ida</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan utilitas modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat Google Fonts: Plus Jakarta Sans & Space Grotesk untuk nuansa modern edukatif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Memuat Tone.js untuk efek suara sintetis tanpa URL audio eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090612',
+            midnight: '#120b24',
+            plumdark: '#1d1138',
+            violetcore: '#6d28d9',
+            violetglow: '#8b5cf6',
+            amethyst: '#a855f7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Gaya dasar tema hitam dan ungu tua dengan gradien halus */
+    body {
+      background-color: #090612;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(109, 40, 217, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(147, 51, 234, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #090612 0%, #110922 55%, #090612 100%);
+      color: #f5f3ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Panel kaca gelap beraksen ungu */
+    .glass-panel {
+      background: rgba(20, 12, 40, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Efek cahaya tombol utama */
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 10px 28px -4px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 34px -4px rgba(168, 85, 247, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary-glow:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    /* Kotak nomor soal 1-30 */
+    .question-box {
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(192, 132, 252, 0.7);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+    }
+
+    /* Animasi muncul halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* Scrollbar halus bertema ungu gelap */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d081a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b1d75;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5b21b6;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+  <!-- Kontainer Utama Aplikasi -->
+  <div id="app" class="min-h-screen flex flex-col justify-between max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+    <!-- Header Atas Aplikasi -->
+    <header class="w-full glass-panel rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Ikon Kronologi / Sejarah SVG -->
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-950 border border-purple-400/30 flex items-center justify-center shrink-0 shadow-lg shadow-purple-950/70">
+          <svg class="w-6 h-6 text-purple-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] sm:text-xs uppercase tracking-widest text-purple-300/80 font-semibold truncate">
+            Ilmu Pengetahuan Sosial • Kelas 7
+          </p>
+          <h1 class="font-display text-base sm:text-lg font-bold text-white truncate">
+            Konsep Ilmu Sejarah — Bunda Ida
+          </h1>
+        </div>
+      </div>
+
+      <!-- Indikator Kelas & Progres Ringkas -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <span id="headerClassBadge" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/90 text-purple-200 border border-purple-500/35">
+          Kelas: -
+        </span>
+        <span id="headerScoreBadge" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-950/80 text-violet-200 border border-violet-500/30">
+          Skor: 0
+        </span>
+      </div>
+    </header>
+
+    <!-- Area Konten Dinamis (Menu Utama, Pilih Kelas, Zona Kuis) -->
+    <main id="mainContent" class="flex-1 flex flex-col justify-center w-full">
+      <!-- ==================== LAYAR 1: MENU UTAMA ==================== -->
+      <section id="viewHome" class="animate-fade-up w-full">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <!-- Dekorasi Cahaya Latar -->
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-purple-700/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-fuchsia-900/20 blur-3xl"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/90 border border-purple-500/35 text-purple-200 text-xs sm:text-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                30 Kotak Soal Interaktif • Kurikulum Kelas 7
+              </div>
+
+              <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                Jelajahi Jejak Waktu &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-300 to-violet-400">Konsep Ilmu Sejarah</span>
+              </h2>
+
+              <p class="text-purple-100/80 text-sm sm:text-base leading-relaxed max-w-2xl">
+                Selamat datang di ruang belajar sejarah bersama <strong class="text-white font-semibold">Bunda Ida</strong>. Pilih nomor kotak soal dari <strong class="text-purple-200">1 sampai 30</strong>, dengarkan efek suara interaktif, dan pahami penjelasan lengkap setiap kali jawabanmu kurang tepat.
+              </p>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <button
+                  id="btnStartQuiz"
+                  type="button"
+                  class="btn-primary-glow px-7 py-4 rounded-2xl font-display font-bold text-base sm:text-lg text-white inline-flex items-center gap-3 cursor-pointer"
+                >
+                  <span>START</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+
+                <button
+                  id="btnHomeSettings"
+                  type="button"
+                  class="px-5 py-4 rounded-2xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-500/30 text-purple-100 font-semibold text-sm sm:text-base inline-flex items-center gap-2 transition cursor-pointer"
+                >
+                  <svg class="w-5 h-5 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Pengaturan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu Profil Guru & Fitur -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-2xl bg-black/40 border border-purple-500/25 p-5 space-y-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-700 via-fuchsia-700 to-indigo-800 flex items-center justify-center text-white font-display font-bold text-xl shadow-lg shrink-0">
+                    BI
+                  </div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Guru Pengampu</p>
+                    <h3 class="font-display text-lg font-bold text-white">Bunda Ida</h3>
+                    <p class="text-xs text-purple-200/75">Mata Pelajaran Sejarah • Kelas VII</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div class="rounded-xl bg-purple-950/55 border border-purple-500/20 p-3.5">
+                    <p class="text-2xl font-display font-bold text-purple-200">30</p>
+                    <p class="text-xs text-purple-300/80">Kotak Soal Pilihan</p>
+                  </div>
+                  <div class="rounded-xl bg-purple-950/55 border border-purple-500/20 p-3.5">
+                    <p class="text-2xl font-display font-bold text-fuchsia-300">Audio</p>
+                    <p class="text-xs text-purple-300/80">Efek Suara &amp; Penjelasan</p>
+                  </div>
+                </div>
+
+                <p class="text-xs text-purple-200/75 leading-relaxed">
+                  Topik mencakup diakronis &amp; sinkronis, kronologi, periodisasi, sumber sejarah, fakta &amp; opini, serta perubahan dan keberlanjutan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== LAYAR 2: PENGISIAN KELAS PEMAIN ==================== -->
+      <section id="viewClassSelect" class="hidden animate-fade-up w-full max-w-2xl mx-auto">
+        <div class="glass-panel rounded-3xl p-6 sm:p-9 space-y-6">
+          <div class="flex items-center justify-between gap-3">
+            <button
+              id="btnBackToHomeFromClass"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-purple-950/70 hover:bg-purple-900/70 border border-purple-500/30 text-purple-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Halaman Awal</span>
+            </button>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Langkah 1 dari 2</span>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Pilih atau Isi Kelas Kamu</h2>
+            <p class="text-sm text-purple-200/80">
+              Cukup tentukan <strong class="text-white">kelas</strong> saja (tidak perlu mengisi nama) sebelum masuk ke zona kuis Bunda Ida.
+            </p>
+          </div>
+
+          <!-- Pilihan Kelas Cepat Kelas 7 -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+              Pilihan Kelas Cepat
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="quickClassButtons">
+              <button type="button" data-class="7A" class="quick-class-btn py-3 px-4 rounded-xl bg-purple-950/70 hover:bg-purple-800/60 border border-purple-500/30 font-display font-bold text-white transition cursor-pointer">
+                7A
+              </button>
+              <button type="button" data-class="7B" class="quick-class-btn py-3 px-4 rounded-xl bg-purple-950/70 hover:bg-purple-800/60 border border-purple-500/30 font-display font-bold text-white transition cursor-pointer">
+                7B
+              </button>
+              <button type="button" data-class="7C" class="quick-class-btn py-3 px-4 rounded-xl bg-purple-950/70 hover:bg-purple-800/60 border border-purple-500/30 font-display font-bold text-white transition cursor-pointer">
+                7C
+              </button>
+              <button type="button" data-class="7D" class="quick-class-btn py-3 px-4 rounded-xl bg-purple-950/70 hover:bg-purple-800/60 border border-purple-500/30 font-display font-bold text-white transition cursor-pointer">
+                7D
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Input Kelas Manual -->
+          <form id="classForm" class="space-y-4">
+            <div>
+              <label for="classInput" class="block text-xs font-semibold uppercase tracking-wider text-purple-300 mb-2">
+                Atau Ketik Kelas Kamu
+              </label>
+              <input
+                id="classInput"
+                type="text"
+                maxlength="20"
+                placeholder="Contoh: 7A, 7B, VII-1, atau 7 Unggulan"
+                autocomplete="off"
+                class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-purple-500/35 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500/40 text-white placeholder-purple-300/40 font-medium"
+              />
+              <p id="classErrorMsg" class="hidden mt-2 text-xs text-rose-300 font-medium">
+                Silakan pilih atau ketik kelas kamu terlebih dahulu sebelum masuk ke zona kuis.
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full btn-primary-glow py-4 px-6 rounded-2xl font-display font-bold text-base text-white flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Masuk ke Zona Kuis</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== LAYAR 3: ZONA KUIS ==================== -->
+      <section id="viewQuizZone" class="hidden animate-fade-up w-full space-y-6">
+        <!-- Bilah Kontrol Wajib Zona Kuis: Ulangi, Kembali, Halaman Awal, Pengaturan -->
+        <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btnZoneRepeat"
+              type="button"
+              title="Ulangi kuis dari awal"
+              class="px-3.5 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-800/70 border border-purple-500/35 text-purple-100 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Ulangi</span>
+            </button>
+
+            <button
+              id="btnZoneBack"
+              type="button"
+              title="Kembali ke papan kotak soal atau pemilihan kelas"
+              class="px-3.5 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-800/70 border border-purple-500/35 text-purple-100 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Kembali</span>
+            </button>
+
+            <button
+              id="btnZoneHome"
+              type="button"
+              title="Kembali ke halaman awal"
+              class="px-3.5 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-800/70 border border-purple-500/35 text-purple-100 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              <span>Halaman Awal</span>
+            </button>
+          </div>
+
+          <button
+            id="btnZoneSettings"
+            type="button"
+            title="Buka pengaturan suara dan kuis"
+            class="px-3.5 py-2.5 rounded-xl bg-violet-900/60 hover:bg-violet-800/70 border border-violet-400/35 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-purple-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span>Pengaturan</span>
+          </button>
+        </div>
+
+        <!-- Ringkasan Statistik Kuis -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="glass-panel rounded-2xl p-4">
+            <p class="text-xs text-purple-300/80">Kelas Aktif</p>
+            <p id="statActiveClass" class="font-display text-xl font-bold text-white mt-0.5">-</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <p class="text-xs text-purple-300/80">Soal Terjawab</p>
+            <p id="statAnswered" class="font-display text-xl font-bold text-purple-200 mt-0.5">0 / 30</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <p class="text-xs text-purple-300/80">Jawaban Benar</p>
+            <p id="statCorrect" class="font-display text-xl font-bold text-emerald-300 mt-0.5">0</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <p class="text-xs text-purple-300/80">Total Skor</p>
+            <p id="statScore" class="font-display text-xl font-bold text-fuchsia-300 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <!-- SUB-TAMPILAN 3A: PAPAN 30 KOTAK PERTANYAAN (1 - 30) -->
+        <div id="quizGridPanel" class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Papan Kotak Soal (1 – 30)</h2>
+              <p class="text-xs sm:text-sm text-purple-200/75">
+                Klik kotak bernomor 1 sampai 30 untuk membuka soal konsep ilmu sejarah.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5 text-purple-200">
+                <span class="w-3 h-3 rounded bg-purple-950 border border-purple-500/40"></span> Belum dijawab
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-300">
+                <span class="w-3 h-3 rounded bg-emerald-950 border border-emerald-400/60"></span> Benar
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-rose-300">
+                <span class="w-3 h-3 rounded bg-rose-950 border border-rose-400/60"></span> Salah
+              </span>
+            </div>
+          </div>
+
+          <!-- Grid 30 Kotak Pertanyaan -->
+          <div id="questionBoxesGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2.5 sm:gap-3">
+            <!-- Diisi otomatis via JavaScript (Kotak 1 s.d 30) -->
+          </div>
+        </div>
+
+        <!-- SUB-TAMPILAN 3B: RUANG MENJAWAB SOAL TERPILIH -->
+        <div id="questionStagePanel" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/20 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span id="stageQuestionBadge" class="px-3.5 py-1.5 rounded-xl bg-purple-700/60 border border-purple-400/40 font-display font-bold text-sm text-white">
+                Kotak #1
+              </span>
+              <span id="stageTopicBadge" class="px-3 py-1.5 rounded-xl bg-purple-950/80 border border-purple-500/25 text-xs font-medium text-purple-200">
+                Konsep Dasar Sejarah
+              </span>
+            </div>
+
+            <button
+              id="btnBackToBoxes"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900/80 border border-purple-500/30 text-xs sm:text-sm font-semibold text-purple-200 inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>Daftar 30 Kotak</span>
+            </button>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div class="space-y-2">
+            <p class="text-xs uppercase tracking-wider text-purple-300/80 font-semibold">
+              Pertanyaan dari Bunda Ida
+            </p>
+            <h3 id="stageQuestionText" class="font-display text-lg sm:text-2xl font-bold text-white leading-snug">
+              Memuat pertanyaan...
+            </h3>
+          </div>
+
+          <!-- Opsi Jawaban A / B / C / D -->
+          <div id="stageOptionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Tombol opsi jawaban di-render via JS -->
+          </div>
+
+          <!-- Kotak Umpan Balik & Penjelasan (Muncul Khusus Saat Jawaban Salah atau Benar) -->
+          <div id="stageFeedbackBox" class="hidden rounded-2xl p-5 border space-y-2.5 animate-fade-up">
+            <div class="flex items-center justify-between gap-2">
+              <p id="feedbackTitle" class="font-display font-bold text-base sm:text-lg"></p>
+              <span id="feedbackStatusTag" class="text-xs font-semibold px-2.5 py-1 rounded-lg"></span>
+            </div>
+            <p id="feedbackExplanation" class="text-sm leading-relaxed text-purple-100/90"></p>
+          </div>
+
+          <!-- Navigasi Antar Kotak Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-500/20">
+            <button
+              id="btnPrevQuestion"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-900/80 border border-purple-500/30 text-sm font-semibold text-purple-100 inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Kotak Sebelumnya</span>
+            </button>
+
+            <button
+              id="btnNextQuestion"
+              type="button"
+              class="btn-primary-glow px-5 py-2.5 rounded-xl text-sm font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Kotak Berikutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="mt-8 pt-4 border-t border-purple-500/15 text-center text-xs text-purple-300/65 flex flex-wrap items-center justify-between gap-2">
+      <span>Kuis Interaktif Ilmu Sejarah Kelas 7 • Bunda Ida</span>
+      <span>Tema Gelap Hitam &amp; Ungu Tua • 30 Kotak Soal</span>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL PENGATURAN ==================== -->
+  <div
+    id="settingsModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsModalTitle"
+  >
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 space-y-6 animate-fade-up">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-purple-900/70 border border-purple-400/30 flex items-center justify-center text-purple-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 id="settingsModalTitle" class="font-display text-lg font-bold text-white">Pengaturan Kuis</h3>
+        </div>
+        <button
+          id="btnCloseSettings"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-purple-950/80 hover:bg-purple-900 text-purple-200 flex items-center justify-center transition cursor-pointer"
+          aria-label="Tutup pengaturan"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Toggle Efek Suara -->
+        <div class="flex items-center justify-between gap-4 rounded-2xl bg-black/40 border border-purple-500/20 p-4">
+          <div>
+            <p class="font-semibold text-sm text-white">Efek Suara Interaktif</p>
+            <p class="text-xs text-purple-300/75 mt-0.5">Suara klik, jawaban benar, dan jawaban salah</p>
+          </div>
+          <button
+            id="toggleSoundBtn"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            class="w-14 h-8 rounded-full bg-purple-600 p-1 transition flex items-center cursor-pointer"
+          >
+            <span id="toggleSoundKnob" class="w-6 h-6 rounded-full bg-white shadow transform translate-x-6 transition-transform"></span>
+          </button>
+        </div>
+
+        <!-- Tombol Tes Suara -->
+        <button
+          id="btnTestSound"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-purple-950/80 hover:bg-purple-900/80 border border-purple-500/30 text-xs sm:text-sm font-semibold text-purple-200 transition cursor-pointer"
+        >
+          Uji Coba Suara
+        </button>
+
+        <!-- Ubah Kelas -->
+        <div class="rounded-2xl bg-black/40 border border-purple-500/20 p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-semibold text-sm text-white">Ganti Kelas Pemain</p>
+            <p id="modalCurrentClassText" class="text-xs text-purple-300/75 mt-0.5">Kelas saat ini: Belum dipilih</p>
+          </div>
+          <button
+            id="btnChangeClassFromModal"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-violet-800/70 hover:bg-violet-700 text-xs font-bold text-white transition cursor-pointer"
+          >
+            Ubah Kelas
+          </button>
+        </div>
+
+        <!-- Reset Semua Progres -->
+        <button
+          id="btnResetProgressFromModal"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/35 text-xs sm:text-sm font-semibold text-rose-200 transition cursor-pointer"
+        >
+          Reset Semua Jawaban &amp; Skor
+        </button>
+      </div>
+
+      <div class="pt-1 flex justify-end">
+        <button
+          id="btnSaveCloseSettings"
+          type="button"
+          class="btn-primary-glow px-6 py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer"
+        >
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI ULANGI KUIS ==================== -->
+  <div
+    id="confirmRepeatModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="repeatModalTitle"
+  >
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 space-y-5 animate-fade-up">
+      <div class="space-y-2">
+        <h3 id="repeatModalTitle" class="font-display text-xl font-bold text-white">Ulangi Kuis dari Awal?</h3>
+        <p class="text-sm text-purple-200/80 leading-relaxed">
+          Seluruh jawaban pada 30 kotak soal dan skor kamu akan direset ulang. Kelas yang kamu pilih tetap tersimpan.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          id="btnCancelRepeat"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-500/30 text-sm font-semibold text-purple-200 transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          id="btnConfirmRepeat"
+          type="button"
+          class="btn-primary-glow px-5 py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer"
+        >
+          Ya, Ulangi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIKA APLIKASI KUIS ==================== -->
+  <script>
+    /**
+     * Bank 30 Soal Konsep Ilmu Sejarah Kelas 7 (Bunda Ida)
+     * Setiap soal memiliki:
+     * - id (1..30)
+     * - topic (topik konsep ilmu sejarah)
+     * - question (teks pertanyaan)
+     * - options (array 4 pilihan jawaban)
+     * - answer (indeks jawaban benar 0..3)
+     * - explanation (penjelasan edukatif saat siswa menjawab salah atau melihat pembahasan)
+     */
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        topic: "Pengertian Sejarah",
+        question: "Istilah 'sejarah' dalam bahasa Arab berasal dari kata 'syajaratun' yang memiliki arti...",
+        options: ["Perjalanan waktu", "Pohon dan silsilah", "Catatan masa lalu", "Kisah para raja"],
+        answer: 1,
+        explanation: "Kata 'syajaratun' berarti pohon. Dalam konsep sejarah, hal ini menggambarkan pertumbuhan dan perkembangan peristiwa yang saling berkaitan seperti cabang-cabang pohon kehidupan."
+      },
+      {
+        id: 2,
+        topic: "Pengertian Sejarah",
+        question: "Kata 'history' dalam bahasa Inggris berasal dari bahasa Yunani 'historia' yang artinya...",
+        options: ["Penyelidikan atau belajar dengan bertanya", "Masa lampau yang hilang", "Kumpulan dongeng lama", "Perubahan masyarakat"],
+        answer: 0,
+        explanation: "Dalam bahasa Yunani kuno, 'historia' bermakna penyelidikan atau pengetahuan yang diperoleh melalui bertanya dan meneliti peristiwa."
+      },
+      {
+        id: 3,
+        topic: "Unsur Utama Sejarah",
+        question: "Tiga unsur utama yang selalu ada dalam setiap peristiwa sejarah adalah...",
+        options: ["Tokoh, tempat, dan legenda", "Manusia, ruang, dan waktu", "Kerajaan, perang, dan prasasti", "Fakta, opini, dan mitos"],
+        answer: 1,
+        explanation: "Manusia sebagai pelaku/penggerak, ruang sebagai tempat kejadian berlangsung, dan waktu sebagai penanda kapan peristiwa terjadi merupakan tiga unsur pokok sejarah."
+      },
+      {
+        id: 4,
+        topic: "Peran Manusia dalam Sejarah",
+        question: "Mengapa manusia disebut sebagai penggerak utama dalam peristiwa sejarah?",
+        options: [
+          "Karena manusia selalu menuliskan buku harian",
+          "Karena manusia menciptakan, mengalami, dan memengaruhi perubahan peristiwa",
+          "Karena semua peristiwa sejarah terjadi di dalam rumah",
+          "Karena manusia hidup abadi sepanjang zaman"
+        ],
+        answer: 1,
+        explanation: "Tanpa aktivitas, keputusan, dan interaksi manusia, peristiwa sejarah tidak akan terbentuk maupun memberikan dampak perubahan."
+      },
+      {
+        id: 5,
+        topic: "Konsep Ruang (Spasial)",
+        question: "Dalam ilmu sejarah, yang dimaksud dengan unsur 'ruang' adalah...",
+        options: ["Jarak antar bintang", "Lokasi atau tempat terjadinya peristiwa sejarah", "Lama berlangsungnya suatu zaman", "Silsilah keluarga bangsawan"],
+        answer: 1,
+        explanation: "Ruang merujuk pada aspek geografis atau tempat terjadinya peristiwa sejarah, seperti kota, wilayah, sungai, atau kawasan tertentu."
+      },
+      {
+        id: 6,
+        topic: "Konsep Waktu (Temporal)",
+        question: "Konsep waktu dalam sejarah terbagi menjadi tiga dimensi penting, yaitu...",
+        options: [
+          "Pagi, siang, dan malam",
+          "Lalu, kini, dan akan datang",
+          "Tahun, windu, dan abad",
+          "Awal, tengah, dan akhir cerita"
+        ],
+        answer: 1,
+        explanation: "Waktu dalam sejarah bersifat berkesinambungan: masa lalu menjadi pelajaran, masa kini sebagai ruang tindakan, dan masa depan sebagai harapan."
+      },
+      {
+        id: 7,
+        topic: "Berpikir Diakronis",
+        question: "Cara berpikir sejarah yang memanjang dalam waktu tetapi menyempit dalam ruang disebut...",
+        options: ["Sinkronis", "Diakronis", "Anakronis", "Spekulatif"],
+        answer: 1,
+        explanation: "Berpikir diakronis menelusuri perkembangan suatu peristiwa dari waktu ke waktu secara berurutan (kronologis)."
+      },
+      {
+        id: 8,
+        topic: "Berpikir Sinkronis",
+        question: "Cara berpikir sejarah yang mengkaji peristiwa pada masa tertentu secara mendalam dengan ruang terbatas disebut...",
+        options: ["Sinkronis", "Diakronis", "Kronik", "Periodisasi"],
+        answer: 0,
+        explanation: "Berpikir sinkronis menganalisis struktur, kondisi sosial, ekonomi, atau politik suatu peristiwa pada satu waktu tertentu secara melebar/mendalam."
+      },
+      {
+        id: 9,
+        topic: "Kronologi",
+        question: "Urutan peristiwa sejarah berdasarkan waktu kejadiannya secara runtut dari awal hingga akhir disebut...",
+        options: ["Periodisasi", "Kronologi", "Historiografi", "Heuristik"],
+        answer: 1,
+        explanation: "Kronologi berasal dari kata 'chronos' (waktu) dan 'logos' (ilmu), yaitu penyusunan peristiwa secara runtut sesuai urutan waktu."
+      },
+      {
+        id: 10,
+        topic: "Periodisasi",
+        question: "Pembabakan atau pengelompokan peristiwa sejarah berdasarkan ciri-ciri tertentu yang sama disebut...",
+        options: ["Kronologi", "Periodisasi", "Verifikasi", "Interpretasi"],
+        answer: 1,
+        explanation: "Periodisasi membantu kita memahami sejarah secara sistematis dengan membagi waktu ke dalam babak-babak berdasarkan kesamaan ciri utama."
+      },
+      {
+        id: 11,
+        topic: "Perubahan & Keberlanjutan",
+        question: "Apabila suatu kebiasaan lama tetap dipertahankan dan terus berjalan hingga masa berikutnya, konsep ini disebut...",
+        options: ["Perubahan", "Keberlanjutan (kontinuitas)", "Pengulangan mutlak", "Keruntuhan"],
+        answer: 1,
+        explanation: "Keberlanjutan menunjukkan adanya unsur atau nilai dari masa lalu yang tetap bertahan dan berlanjut pada masa sesudahnya."
+      },
+      {
+        id: 12,
+        topic: "Perubahan Sejarah",
+        question: "Contoh peristiwa yang menunjukkan adanya 'perubahan' dalam kehidupan masyarakat adalah...",
+        options: [
+          "Pergantian musim hujan dan kemarau",
+          "Beralihnya alat komunikasi dari surat pos ke pesan digital instan",
+          "Terbitnya matahari dari timur",
+          "Adanya pergantian hari setiap 24 jam"
+        ],
+        answer: 1,
+        explanation: "Perubahan sejarah berkaitan dengan pergeseran atau transformasi dalam kehidupan manusia, seperti perkembangan teknologi komunikasi."
+      },
+      {
+        id: 13,
+        topic: "Sumber Sejarah",
+        question: "Segala sesuatu yang memberikan informasi tentang peristiwa masa lalu dan menjadi bukti penelitian sejarah disebut...",
+        options: ["Sumber sejarah", "Fiksi sejarah", "Opini publik", "Ramalan masa depan"],
+        answer: 0,
+        explanation: "Sumber sejarah adalah bahan atau bukti yang digunakan sejarawan untuk merekonstruksi peristiwa masa lalu secara ilmiah."
+      },
+      {
+        id: 14,
+        topic: "Sumber Primer",
+        question: "Catatan harian tokoh yang mengalami langsung suatu peristiwa pada saat kejadian berlangsung termasuk...",
+        options: ["Sumber sekunder", "Sumber tersier", "Sumber primer", "Sumber imajiner"],
+        answer: 2,
+        explanation: "Sumber primer adalah sumber asli yang dibuat pada masa peristiwa terjadi oleh saksi mata atau pelaku langsung."
+      },
+      {
+        id: 15,
+        topic: "Sumber Sekunder",
+        question: "Buku pelajaran sejarah kelas 7 yang disusun oleh Bunda Ida berdasarkan berbagai literatur dan arsip termasuk...",
+        options: ["Sumber primer", "Sumber sekunder", "Benda purbakala", "Fosil manusia purba"],
+        answer: 1,
+        explanation: "Sumber sekunder berasal dari penuturan atau tulisan pihak yang tidak mengalami langsung peristiwa, melainkan mengolah sumber lain."
+      },
+      {
+        id: 16,
+        topic: "Jenis Sumber Sejarah",
+        question: "Prasasti, candi, kapak batu, dan mata uang kuno dikelompokkan sebagai sumber sejarah...",
+        options: ["Tertulis", "Lisan", "Benda (artefak/bangunan)", "Audio visual modern"],
+        answer: 2,
+        explanation: "Sumber benda meliputi peninggalan fisik atau material seperti artefak, bangunan bersejarah, prasasti, dan peralatan masa lalu."
+      },
+      {
+        id: 17,
+        topic: "Sumber Lisan",
+        question: "Wawancara dengan veteran pejuang kemerdekaan untuk menggali kisah perjuangan masa lalu merupakan contoh sumber...",
+        options: ["Sumber lisan", "Sumber tertulis", "Sumber dokumenter film", "Sumber statistik"],
+        answer: 0,
+        explanation: "Sumber lisan diperoleh melalui keterangan langsung secara verbal dari narasumber atau saksi sejarah."
+      },
+      {
+        id: 18,
+        topic: "Fakta Sejarah",
+        question: "Ciri utama dari sebuah fakta sejarah adalah...",
+        options: [
+          "Berdasarkan dugaan tanpa bukti",
+          "Dapat dibuktikan kebenarannya melalui sumber dan data yang valid",
+          "Selalu sama dengan selera pembaca",
+          "Merupakan cerita khayalan pengarang"
+        ],
+        answer: 1,
+        explanation: "Fakta sejarah merupakan data atau peristiwa yang telah teruji kebenarannya melalui kritik sumber dan bukti pendukung."
+      },
+      {
+        id: 19,
+        topic: "Fakta vs Opini",
+        question: "Manakah kalimat berikut yang merupakan OPINI atau penafsiran, bukan fakta mentah?",
+        options: [
+          "Proklamasi Kemerdekaan Indonesia dibacakan pada 17 Agustus 1945",
+          "Naskah proklamasi diketik oleh Sayuti Melik",
+          "Semangat persatuan rakyat saat itu sangat mengagumkan dan patut diteladani",
+          "Pembacaan proklamasi berlangsung di Jalan Pegangsaan Timur No. 56"
+        ],
+        answer: 2,
+        explanation: "Kalimat yang memuat penilaian sifat ('sangat mengagumkan' dan 'patut diteladani') merupakan opini/penafsiran, sedangkan lainnya adalah fakta."
+      },
+      {
+        id: 20,
+        topic: "Langkah Penelitian Sejarah",
+        question: "Tahap awal dalam penelitian sejarah berupa pencarian dan pengumpulan sumber-sumber sejarah disebut...",
+        options: ["Heuristik", "Interpretasi", "Historiografi", "Rekonstruksi"],
+        answer: 0,
+        explanation: "Heuristik berasal dari kata Yunani 'heuriskein' yang berarti menemukan atau mengumpulkan sumber-sumber sejarah."
+      },
+      {
+        id: 21,
+        topic: "Kritik Sumber",
+        question: "Meneliti keaslian bahan kertas, tinta, atau usia benda sejarah agar tidak palsu termasuk kritik...",
+        options: ["Kritik intern", "Kritik ekstern", "Kritik sosial", "Kritik sastra"],
+        answer: 1,
+        explanation: "Kritik ekstern menilai keaslian fisik/luar sumber sejarah (bahan, waktu pembuatan, dan keotentikan), sedangkan kritik intern menilai isi/kredibilitasnya."
+      },
+      {
+        id: 22,
+        topic: "Interpretasi Sejarah",
+        question: "Menafsirkan dan menghubungkan fakta-fakta sejarah yang telah diverifikasi menjadi satu rangkaian yang masuk akal disebut...",
+        options: ["Heuristik", "Interpretasi", "Kronik", "Katalogisasi"],
+        answer: 1,
+        explanation: "Interpretasi adalah proses menafsirkan makna antarfakta sejarah sehingga peristiwa terlihat saling berhubungan."
+      },
+      {
+        id: 23,
+        topic: "Historiografi",
+        question: "Tahap akhir penulisan kisah sejarah secara sistematis dan kronologis berdasarkan hasil penelitian disebut...",
+        options: ["Historiografi", "Heuristik", "Verifikasi", "Periodisasi"],
+        answer: 0,
+        explanation: "Historiografi adalah penulisan sejarah sebagai hasil akhir dari proses pengumpulan, kritik, dan penafsiran sumber."
+      },
+      {
+        id: 24,
+        topic: "Satuan Waktu Sejarah",
+        question: "Satu windu sama dengan berapa tahun?",
+        options: ["5 tahun", "8 tahun", "10 tahun", "100 tahun"],
+        answer: 1,
+        explanation: "Dalam satuan waktu tradisional maupun sejarah di Indonesia, 1 windu sama dengan 8 tahun (sedangkan 1 dasawarsa = 10 tahun, 1 abad = 100 tahun)."
+      },
+      {
+        id: 25,
+        topic: "Satuan Waktu Sejarah",
+        question: "Satu milenium setara dengan jangka waktu...",
+        options: ["10 tahun", "100 tahun", "1.000 tahun", "10.000 tahun"],
+        answer: 2,
+        explanation: "Milenium berarti seribu tahun (1 milenium = 1.000 tahun)."
+      },
+      {
+        id: 26,
+        topic: "Kegunaan Sejarah",
+        question: "Mempelajari kisah kegagalan masa lalu agar tidak terulang kembali di masa depan menunjukkan fungsi sejarah sebagai...",
+        options: ["Historia magistra vitae (guru kehidupan)", "Alat hiburan semata", "Alat propaganda", "Catatan ramalan"],
+        answer: 0,
+        explanation: "Ungkapan Latin 'Historia magistra vitae' berarti sejarah adalah guru kehidupan yang memberi pelajaran berharga bagi manusia."
+      },
+      {
+        id: 27,
+        topic: "Kegunaan Sejarah",
+        question: "Mengenal asal-usul daerah, budaya, dan perjuangan bangsa menumbuhkan rasa kebanggaan dan identitas bersama. Ini adalah fungsi...",
+        options: ["Rekreatif", "Edukatif", "Identitas / jati diri", "Komersial"],
+        answer: 2,
+        explanation: "Sejarah memperkuat identitas atau jati diri individu maupun kelompok melalui pemahaman akar budaya dan perjalanan bersama."
+      },
+      {
+        id: 28,
+        topic: "Kegunaan Sejarah",
+        question: "Membaca kisah perjalanan ekspedisi atau peninggalan kuno yang menarik minat baca juga memiliki nilai...",
+        options: ["Rekreatif", "Destruktif", "Inklusif", "Eksklusif"],
+        answer: 0,
+        explanation: "Fungsi rekreatif memberikan kesenangan, inspirasi, dan pengalaman imajinatif yang memperkaya wawasan saat membaca kisah sejarah."
+      },
+      {
+        id: 29,
+        topic: "Anakronisme",
+        question: "Ketidaksesuaian penempatan waktu suatu benda atau peristiwa pada suatu zaman (misalnya tokoh zaman batu memakai ponsel) disebut...",
+        options: ["Kronologi", "Anakronisme", "Sinkronisme", "Periodisasi"],
+        answer: 1,
+        explanation: "Anakronisme adalah kekeliruan penempatan waktu atau unsur zaman tertentu ke dalam periode waktu yang tidak sesuai."
+      },
+      {
+        id: 30,
+        topic: "Refleksi Belajar Sejarah",
+        question: "Menurut konsep ilmu sejarah yang dipelajari bersama Bunda Ida, sikap terbaik saat mempelajari sejarah adalah...",
+        options: [
+          "Menghafal tahun saja tanpa memahami makna peristiwa",
+          "Berpikir kritis, objektif, menghargai bukti, dan mengambil hikmahnya",
+          "Menerima semua cerita tanpa memeriksa sumbernya",
+          "Menganggap masa lalu tidak ada hubungannya dengan masa kini"
+        ],
+        answer: 1,
+        explanation: "Mempelajari sejarah melatih kita berpikir kritis, objektif berbasis bukti, serta mengambil hikmah untuk masa kini dan masa depan."
+      }
+    ];
+
+    // Kunci penyimpanan di localStorage
+    const STORAGE_KEY = "kuis_sejarah_bunda_ida_kelas7_v1";
+
+    // Keadaan (state) aplikasi
+    const state = {
+      view: "home", // 'home' | 'class' | 'quiz'
+      quizSubView: "grid", // 'grid' | 'stage'
+      playerClass: "",
+      selectedQuestionId: 1,
+      answers: {}, // { [questionId]: { selectedOption: number, isCorrect: boolean } }
+      soundEnabled: true
+    };
+
+    // Synthesizer suara menggunakan Tone.js (tanpa file audio eksternal)
+    const SoundFX = {
+      ready: false,
+      async ensureAudio() {
+        if (!state.soundEnabled) return false;
+        try {
+          if (typeof Tone === "undefined") return false;
+          if (Tone.context.state !== "running") {
+            await Tone.start();
+          }
+          this.ready = true;
+          return true;
+        } catch (err) {
+          return false;
+        }
+      },
+      async playClick() {
+        if (!(await this.ensureAudio())) return;
+        try {
+          const synth = new Tone.Synth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.005, decay: 0.06, sustain: 0, release: 0.05 },
+            volume: -14
+          }).toDestination();
+          synth.triggerAttackRelease("G5", "32n");
+          setTimeout(() => synth.dispose(), 250);
+        } catch (e) {}
+      },
+      async playCorrect() {
+        if (!(await this.ensureAudio())) return;
+        try {
+          const synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.01, decay: 0.14, sustain: 0.05, release: 0.2 },
+            volume: -10
+          }).toDestination();
+          const now = Tone.now();
+          synth.triggerAttackRelease("C5", "16n", now);
+          synth.triggerAttackRelease("E5", "16n", now + 0.08);
+          synth.triggerAttackRelease("G5", "8n", now + 0.16);
+          setTimeout(() => synth.dispose(), 600);
+        } catch (e) {}
+      },
+      async playWrong() {
+        if (!(await this.ensureAudio())) return;
+        try {
+          const synth = new Tone.Synth({
+            oscillator: { type: "sawtooth" },
+            envelope: { attack: 0.01, decay: 0.22, sustain: 0.02, release: 0.2 },
+            volume: -12
+          }).toDestination();
+          const now = Tone.now();
+          synth.triggerAttackRelease("E3", "16n", now);
+          synth.triggerAttackRelease("B2", "8n", now + 0.11);
+          setTimeout(() => synth.dispose(), 600);
+        } catch (e) {}
+      },
+      async playStart() {
+        if (!(await this.ensureAudio())) return;
+        try {
+          const synth = new Tone.Synth({
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.01, decay: 0.12, sustain: 0.04, release: 0.15 },
+            volume: -11
+          }).toDestination();
+          const now = Tone.now();
+          synth.triggerAttackRelease("A4", "16n", now);
+          synth.triggerAttackRelease("E5", "16n", now + 0.09);
+          setTimeout(() => synth.dispose(), 450);
+        } catch (e) {}
+      }
+    };
+
+    // Referensi elemen DOM
+    const els = {
+      viewHome: document.getElementById("viewHome"),
+      viewClassSelect: document.getElementById("viewClassSelect"),
+      viewQuizZone: document.getElementById("viewQuizZone"),
+      quizGridPanel: document.getElementById("quizGridPanel"),
+      questionStagePanel: document.getElementById("questionStagePanel"),
+
+      headerClassBadge: document.getElementById("headerClassBadge"),
+      headerScoreBadge: document.getElementById("headerScoreBadge"),
+
+      btnStartQuiz: document.getElementById("btnStartQuiz"),
+      btnHomeSettings: document.getElementById("btnHomeSettings"),
+      btnBackToHomeFromClass: document.getElementById("btnBackToHomeFromClass"),
+
+      classForm: document.getElementById("classForm"),
+      classInput: document.getElementById("classInput"),
+      classErrorMsg: document.getElementById("classErrorMsg"),
+      quickClassButtons: document.querySelectorAll(".quick-class-btn"),
+
+      // Tombol zona kuis wajib
+      btnZoneRepeat: document.getElementById("btnZoneRepeat"),
+      btnZoneBack: document.getElementById("btnZoneBack"),
+      btnZoneHome: document.getElementById("btnZoneHome"),
+      btnZoneSettings: document.getElementById("btnZoneSettings"),
+
+      // Statistik
+      statActiveClass: document.getElementById("statActiveClass"),
+      statAnswered: document.getElementById("statAnswered"),
+      statCorrect: document.getElementById("statCorrect"),
+      statScore: document.getElementById("statScore"),
+
+      // Grid 30 kotak
+      questionBoxesGrid: document.getElementById("questionBoxesGrid"),
+
+      // Stage soal
+      btnBackToBoxes: document.getElementById("btnBackToBoxes"),
+      stageQuestionBadge: document.getElementById("stageQuestionBadge"),
+      stageTopicBadge: document.getElementById("stageTopicBadge"),
+      stageQuestionText: document.getElementById("stageQuestionText"),
+      stageOptionsContainer: document.getElementById("stageOptionsContainer"),
+      stageFeedbackBox: document.getElementById("stageFeedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackStatusTag: document.getElementById("feedbackStatusTag"),
+      feedbackExplanation: document.getElementById("feedbackExplanation"),
+      btnPrevQuestion: document.getElementById("btnPrevQuestion"),
+      btnNextQuestion: document.getElementById("btnNextQuestion"),
+
+      // Modal pengaturan
+      settingsModal: document.getElementById("settingsModal"),
+      btnCloseSettings: document.getElementById("btnCloseSettings"),
+      btnSaveCloseSettings: document.getElementById("btnSaveCloseSettings"),
+      toggleSoundBtn: document.getElementById("toggleSoundBtn"),
+      toggleSoundKnob: document.getElementById("toggleSoundKnob"),
+      btnTestSound: document.getElementById("btnTestSound"),
+      modalCurrentClassText: document.getElementById("modalCurrentClassText"),
+      btnChangeClassFromModal: document.getElementById("btnChangeClassFromModal"),
+      btnResetProgressFromModal: document.getElementById("btnResetProgressFromModal"),
+
+      // Modal konfirmasi ulangi
+      confirmRepeatModal: document.getElementById("confirmRepeatModal"),
+      btnCancelRepeat: document.getElementById("btnCancelRepeat"),
+      btnConfirmRepeat: document.getElementById("btnConfirmRepeat")
+    };
+
+    /**
+     * Menyimpan state ke localStorage dengan penanganan error aman
+     */
+    function saveState() {
+      try {
+        const payload = {
+          playerClass: state.playerClass,
+          selectedQuestionId: state.selectedQuestionId,
+          answers: state.answers,
+          soundEnabled: state.soundEnabled
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Abaikan jika penyimpanan lokal dibatasi
+      }
+    }
+
+    /**
+     * Memuat state tersimpan dari localStorage
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.playerClass === "string") {
+          state.playerClass = parsed.playerClass;
+        }
+        if (typeof parsed.selectedQuestionId === "number" && parsed.selectedQuestionId >= 1 && parsed.selectedQuestionId <= 30) {
+          state.selectedQuestionId = parsed.selectedQuestionId;
+        }
+        if (parsed.answers && typeof parsed.answers === "object") {
+          state.answers = parsed.answers;
+        }
+        if (typeof parsed.soundEnabled === "boolean") {
+          state.soundEnabled = parsed.soundEnabled;
+        }
+      } catch (err) {
+        // Gunakan nilai default jika gagal membaca
+      }
+    }
+
+    /**
+     * Menghitung statistik jawaban benar dan skor
+     */
+    function getStats() {
+      const totalQuestions = QUESTIONS_DATA.length;
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+
+      answeredIds.forEach((id) => {
+        if (state.answers[id] && state.answers[id].isCorrect) {
+          correctCount += 1;
+        }
+      });
+
+      // Skor maksimal 100 (dibulatkan per jawaban benar)
+      const score = Math.round((correctCount / totalQuestions) * 100);
+      return { totalQuestions, answeredCount, correctCount, score };
+    }
+
+    /**
+     * Memperbarui badge header dan statistik zona kuis
+     */
+    function updateStatsUI() {
+      const { totalQuestions, answeredCount, correctCount, score } = getStats();
+      const classLabel = state.playerClass ? `Kelas ${state.playerClass}` : "Belum dipilih";
+
+      if (state.playerClass) {
+        els.headerClassBadge.textContent = `Kelas: ${state.playerClass}`;
+        els.headerClassBadge.classList.remove("hidden");
+      } else {
+        els.headerClassBadge.classList.add("hidden");
+      }
+
+      if (state.view === "quiz") {
+        els.headerScoreBadge.textContent = `Skor: ${score}`;
+        els.headerScoreBadge.classList.remove("hidden");
+      } else {
+        els.headerScoreBadge.classList.add("hidden");
+      }
+
+      els.statActiveClass.textContent = classLabel;
+      els.statAnswered.textContent = `${answeredCount} / ${totalQuestions}`;
+      els.statCorrect.textContent = String(correctCount);
+      els.statScore.textContent = String(score);
+      els.modalCurrentClassText.textContent = `Kelas saat ini: ${classLabel}`;
+    }
+
+    /**
+     * Berpindah antar layar utama: 'home', 'class', 'quiz'
+     */
+    function setView(targetView) {
+      state.view = targetView;
+
+      els.viewHome.classList.toggle("hidden", targetView !== "home");
+      els.viewClassSelect.classList.toggle("hidden", targetView !== "class");
+      els.viewQuizZone.classList.toggle("hidden", targetView !== "quiz");
+
+      if (targetView === "class") {
+        els.classInput.value = state.playerClass || "";
+        els.classErrorMsg.classList.add("hidden");
+        highlightQuickClass(state.playerClass);
+        setTimeout(() => els.classInput.focus(), 60);
+      }
+
+      if (targetView === "quiz") {
+        setQuizSubView(state.quizSubView || "grid");
+        renderQuestionBoxes();
+      }
+
+      updateStatsUI();
+    }
+
+    /**
+     * Berpindah sub-tampilan di dalam zona kuis: 'grid' (30 kotak) atau 'stage' (1 soal)
+     */
+    function setQuizSubView(subView) {
+      state.quizSubView = subView;
+      els.quizGridPanel.classList.toggle("hidden", subView !== "grid");
+      els.questionStagePanel.classList.toggle("hidden", subView !== "stage");
+
+      if (subView === "grid") {
+        renderQuestionBoxes();
+      } else {
+        renderQuestionStage(state.selectedQuestionId);
+      }
+    }
+
+    /**
+     * Menyoroti tombol kelas cepat yang sesuai dengan input
+     */
+    function highlightQuickClass(val) {
+      const normalized = (val || "").trim().toUpperCase();
+      els.quickClassButtons.forEach((btn) => {
+        const isMatch = btn.dataset.class.toUpperCase() === normalized;
+        if (isMatch) {
+          btn.classList.add("bg-purple-600/80", "border-purple-300", "ring-2", "ring-purple-400/50");
+          btn.classList.remove("bg-purple-950/70", "border-purple-500/30");
+        } else {
+          btn.classList.remove("bg-purple-600/80", "border-purple-300", "ring-2", "ring-purple-400/50");
+          btn.classList.add("bg-purple-950/70", "border-purple-500/30");
+        }
+      });
+    }
+
+    /**
+     * Merender 30 kotak pertanyaan (nomor 1 sampai 30)
+     */
+    function renderQuestionBoxes() {
+      els.questionBoxesGrid.innerHTML = "";
+
+      QUESTIONS_DATA.forEach((q) => {
+        const record = state.answers[q.id];
+        const isCurrent = state.selectedQuestionId === q.id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `Kotak pertanyaan nomor ${q.id}`);
+
+        // Tentukan warna kotak berdasarkan status jawaban
+        let statusClasses = "bg-purple-950/75 border-purple-500/30 text-purple-100 hover:bg-purple-900/75";
+        let badgeText = "Soal";
+
+        if (record) {
+          if (record.isCorrect) {
+            statusClasses = "bg-emerald-950/70 border-emerald-400/65 text-emerald-200";
+            badgeText = "Benar";
+          } else {
+            statusClasses = "bg-rose-950/70 border-rose-400/65 text-rose-200";
+            badgeText = "Salah";
+          }
+        }
+
+        const activeRing = isCurrent ? "ring-2 ring-fuchsia-400" : "";
+
+        btn.className = `question-box rounded-2xl border p-3 sm:p-3.5 flex flex-col items-center justify-center gap-1 cursor-pointer ${statusClasses} ${activeRing}`;
+        btn.innerHTML = `
+          <span class="font-display text-lg sm:text-xl font-bold leading-none">${q.id}</span>
+          <span class="text-[10px] uppercase tracking-wider opacity-80 font-semibold">${badgeText}</span>
+        `;
+
+        btn.addEventListener("click", async () => {
+          await SoundFX.playClick();
+          state.selectedQuestionId = q.id;
+          saveState();
+          setQuizSubView("stage");
+        });
+
+        els.questionBoxesGrid.appendChild(btn);
+      });
+    }
+
+    /**
+     * Merender detail soal terpilih (nomor 1..30) beserta opsi dan penjelasan bila salah
+     */
+    function renderQuestionStage(questionId) {
+      const q = QUESTIONS_DATA.find((item) => item.id === questionId) || QUESTIONS_DATA[0];
+      state.selectedQuestionId = q.id;
+      saveState();
+
+      els.stageQuestionBadge.textContent = `Kotak #${q.id} / 30`;
+      els.stageTopicBadge.textContent = q.topic;
+      els.stageQuestionText.textContent = q.question;
+
+      const existingRecord = state.answers[q.id];
+      const optionLetters = ["A", "B", "C", "D"];
+      els.stageOptionsContainer.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const optionBtn = document.createElement("button");
+        optionBtn.type = "button";
+
+        let optStyle =
+          "bg-purple-950/60 hover:bg-purple-900/65 border-purple-500/30 text-purple-100";
+
+        if (existingRecord) {
+          if (idx === q.answer) {
+            optStyle = "bg-emerald-950/75 border-emerald-400 text-emerald-100 ring-1 ring-emerald-400/50";
+          } else if (idx === existingRecord.selectedOption && !existingRecord.isCorrect) {
+            optStyle = "bg-rose-950/75 border-rose-400 text-rose-100 ring-1 ring-rose-400/50";
+          } else {
+            optStyle = "bg-black/35 border-purple-500/15 text-purple-300/60";
+          }
+        }
+
+        optionBtn.className = `w-full text-left rounded-2xl border p-4 transition flex items-start gap-3.5 cursor-pointer ${optStyle}`;
+        optionBtn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+            ${optionLetters[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+        `;
+
+        optionBtn.addEventListener("click", () => handleSelectOption(q, idx));
+        els.stageOptionsContainer.appendChild(optionBtn);
+      });
+
+      // Tampilkan kotak penjelasan jika sudah dijawab (terutama bila salah)
+      if (existingRecord) {
+        showFeedbackBox(q, existingRecord.isCorrect);
+      } else {
+        els.stageFeedbackBox.classList.add("hidden");
+      }
+
+      // Perbarui status tombol Sebelumnya / Berikutnya
+      els.btnPrevQuestion.disabled = q.id === 1;
+      els.btnPrevQuestion.classList.toggle("opacity-45", q.id === 1);
+      els.btnPrevQuestion.classList.toggle("cursor-not-allowed", q.id === 1);
+
+      els.btnNextQuestion.disabled = q.id === QUESTIONS_DATA.length;
+      els.btnNextQuestion.classList.toggle("opacity-45", q.id === QUESTIONS_DATA.length);
+      els.btnNextQuestion.classList.toggle("cursor-not-allowed", q.id === QUESTIONS_DATA.length);
+    }
+
+    /**
+     * Menangani saat pemain memilih salah satu jawaban
+     */
+    async function handleSelectOption(questionObj, selectedIndex) {
+      const isCorrect = selectedIndex === questionObj.answer;
+
+      state.answers[questionObj.id] = {
+        selectedOption: selectedIndex,
+        isCorrect
+      };
+      saveState();
+      updateStatsUI();
+
+      if (isCorrect) {
+        await SoundFX.playCorrect();
+      } else {
+        await SoundFX.playWrong();
+      }
+
+      renderQuestionStage(questionObj.id);
+    }
+
+    /**
+     * Menampilkan kotak umpan balik & penjelasan konsep sejarah
+     */
+    function showFeedbackBox(questionObj, isCorrect) {
+      const optionLetters = ["A", "B", "C", "D"];
+      const correctLetter = optionLetters[questionObj.answer];
+      const correctAnswerText = questionObj.options[questionObj.answer];
+
+      els.stageFeedbackBox.classList.remove(
+        "hidden",
+        "bg-emerald-950/55",
+        "border-emerald-400/50",
+        "bg-rose-950/60",
+        "border-rose-400/55"
+      );
+
+      if (isCorrect) {
+        els.stageFeedbackBox.classList.add("bg-emerald-950/55", "border-emerald-400/50");
+        els.feedbackTitle.className = "font-display font-bold text-base sm:text-lg text-emerald-300";
+        els.feedbackTitle.textContent = "Jawaban Kamu Tepat!";
+        els.feedbackStatusTag.className = "text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-900/80 text-emerald-200";
+        els.feedbackStatusTag.textContent = `Kunci: ${correctLetter}`;
+        els.feedbackExplanation.textContent = `Hebat! ${questionObj.explanation}`;
+      } else {
+        els.stageFeedbackBox.classList.add("bg-rose-950/60", "border-rose-400/55");
+        els.feedbackTitle.className = "font-display font-bold text-base sm:text-lg text-rose-300";
+        els.feedbackTitle.textContent = "Belum Tepat — Yuk Pahami Penjelasannya";
+        els.feedbackStatusTag.className = "text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-900/80 text-rose-200";
+        els.feedbackStatusTag.textContent = `Jawaban Benar: ${correctLetter}`;
+        els.feedbackExplanation.innerHTML = `
+          <strong class="text-white">Jawaban yang benar adalah (${correctLetter}) ${correctAnswerText}.</strong><br/>
+          <span class="mt-1 inline-block text-rose-100/90">${questionObj.explanation}</span>
+        `;
+      }
+    }
+
+    /**
+     * Sinkronisasi tampilan saklar suara pada modal pengaturan
+     */
+    function syncSoundToggleUI() {
+      els.toggleSoundBtn.setAttribute("aria-checked", String(state.soundEnabled));
+      if (state.soundEnabled) {
+        els.toggleSoundBtn.classList.remove("bg-purple-950");
+        els.toggleSoundBtn.classList.add("bg-purple-600");
+        els.toggleSoundKnob.classList.add("translate-x-6");
+        els.toggleSoundKnob.classList.remove("translate-x-0");
+      } else {
+        els.toggleSoundBtn.classList.remove("bg-purple-600");
+        els.toggleSoundBtn.classList.add("bg-purple-950");
+        els.toggleSoundKnob.classList.remove("translate-x-6");
+        els.toggleSoundKnob.classList.add("translate-x-0");
+      }
+    }
+
+    function openSettingsModal() {
+      updateStatsUI();
+      syncSoundToggleUI();
+      els.settingsModal.classList.remove("hidden");
+    }
+
+    function closeSettingsModal() {
+      els.settingsModal.classList.add("hidden");
+    }
+
+    function openRepeatModal() {
+      els.confirmRepeatModal.classList.remove("hidden");
+    }
+
+    function closeRepeatModal() {
+      els.confirmRepeatModal.classList.add("hidden");
+    }
+
+    /**
+     * Mendaftarkan seluruh event listener aplikasi
+     */
+    function bindEvents() {
+      // Menu Utama -> Tombol START -> Pengisian Kelas
+      els.btnStartQuiz.addEventListener("click", async () => {
+        await SoundFX.playStart();
+        setView("class");
+      });
+
+      els.btnHomeSettings.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        openSettingsModal();
+      });
+
+      // Kembali dari Pengisian Kelas ke Halaman Awal
+      els.btnBackToHomeFromClass.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        setView("home");
+      });
+
+      // Pilihan kelas cepat
+      els.quickClassButtons.forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await SoundFX.playClick();
+          const chosen = btn.dataset.class;
+          els.classInput.value = chosen;
+          els.classErrorMsg.classList.add("hidden");
+          highlightQuickClass(chosen);
+        });
+      });
+
+      // Ketik kelas manual
+      els.classInput.addEventListener("input", () => {
+        els.classErrorMsg.classList.add("hidden");
+        highlightQuickClass(els.classInput.value);
+      });
+
+      // Submit kelas -> Masuk Zona Kuis
+      els.classForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cleanedClass = els.classInput.value.trim();
+        if (!cleanedClass) {
+          await SoundFX.playWrong();
+          els.classErrorMsg.classList.remove("hidden");
+          els.classInput.focus();
+          return;
+        }
+        state.playerClass = cleanedClass;
+        state.quizSubView = "grid";
+        saveState();
+        await SoundFX.playStart();
+        setView("quiz");
+      });
+
+      // === 4 TOMBOL UTAMA DI ZONA KUIS ===
+      // 1. Ulangi
+      els.btnZoneRepeat.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        openRepeatModal();
+      });
+
+      // 2. Kembali (jika sedang di 1 soal -> kembali ke daftar 30 kotak; jika sudah di 30 kotak -> kembali ke pemilihan kelas)
+      els.btnZoneBack.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        if (state.quizSubView === "stage") {
+          setQuizSubView("grid");
+        } else {
+          setView("class");
+        }
+      });
+
+      // 3. Halaman Awal
+      els.btnZoneHome.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        setView("home");
+      });
+
+      // 4. Pengaturan
+      els.btnZoneSettings.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        openSettingsModal();
+      });
+
+      // Tombol kembali ke daftar 30 kotak di dalam stage
+      els.btnBackToBoxes.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        setQuizSubView("grid");
+      });
+
+      // Navigasi Kotak Sebelumnya / Berikutnya
+      els.btnPrevQuestion.addEventListener("click", async () => {
+        if (state.selectedQuestionId <= 1) return;
+        await SoundFX.playClick();
+        renderQuestionStage(state.selectedQuestionId - 1);
+      });
+
+      els.btnNextQuestion.addEventListener("click", async () => {
+        if (state.selectedQuestionId >= QUESTIONS_DATA.length) return;
+        await SoundFX.playClick();
+        renderQuestionStage(state.selectedQuestionId + 1);
+      });
+
+      // Konfirmasi Ulangi Kuis
+      els.btnCancelRepeat.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        closeRepeatModal();
+      });
+
+      els.btnConfirmRepeat.addEventListener("click", async () => {
+        state.answers = {};
+        state.selectedQuestionId = 1;
+        state.quizSubView = "grid";
+        saveState();
+        updateStatsUI();
+        renderQuestionBoxes();
+        closeRepeatModal();
+        await SoundFX.playStart();
+      });
+
+      // Pengaturan Modal
+      els.btnCloseSettings.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        closeSettingsModal();
+      });
+
+      els.btnSaveCloseSettings.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        closeSettingsModal();
+      });
+
+      els.toggleSoundBtn.addEventListener("click", async () => {
+        const nextState = !state.soundEnabled;
+        state.soundEnabled = nextState;
+        syncSoundToggleUI();
+        saveState();
+        if (nextState) {
+          await SoundFX.playClick();
+        }
+      });
+
+      els.btnTestSound.addEventListener("click", async () => {
+        if (!state.soundEnabled) {
+          state.soundEnabled = true;
+          syncSoundToggleUI();
+          saveState();
+        }
+        await SoundFX.playCorrect();
+      });
+
+      els.btnChangeClassFromModal.addEventListener("click", async () => {
+        await SoundFX.playClick();
+        closeSettingsModal();
+        setView("class");
+      });
+
+      els.btnResetProgressFromModal.addEventListener("click", async () => {
+        state.answers = {};
+        state.selectedQuestionId = 1;
+        state.quizSubView = "grid";
+        saveState();
+        updateStatsUI();
+        if (state.view === "quiz") {
+          setQuizSubView("grid");
+        }
+        closeSettingsModal();
+        await SoundFX.playClick();
+      });
+
+      // Tutup modal saat klik area latar belakang gelap
+      els.settingsModal.addEventListener("click", (e) => {
+        if (e.target === els.settingsModal) closeSettingsModal();
+      });
+      els.confirmRepeatModal.addEventListener("click", (e) => {
+        if (e.target === els.confirmRepeatModal) closeRepeatModal();
+      });
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      bindEvents();
+      setView("home");
+    });
+  </script>
+</body>
+</html>
